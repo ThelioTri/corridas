@@ -85,9 +85,9 @@ const CONFIG = {
 /* flyer: coloque a imagem na mesma pasta do index.html e informe só o nome do arquivo. Sem imagem, aparece um bloco colorido. */
 const EVENTOS = [
   {id:"corrida-do-bem-2026", nome:"Corrida do Bem: Alimentando Esperança", data:"2026-12-20", hora:"06:00", concentracao:"05:30", local:"Praça Matriz", org:"Assessoria Thelio Tri e diRoma Magazine", abre:"2026-11-19T00:00:00-03:00", fecha:"2026-12-15T23:59:00-03:00", flyer:"flyer-corrida-do-bem.jpg", ratio:"4/5", cor:"#5a0f10",
-   sobre:"Corrida solidária de 3 km. A inscrição custa R$ 60,00 mais 2 kg de alimentos não perecíveis. O kit inclui camisa, medalha, carbo gel e número do peito.",
+   sobre:"Corrida solidária de 3 km. A inscrição com camisa custa R$ 60,00 e sem camisa R$ 30,00, mais 2 kg de alimentos não perecíveis. O kit inclui camisa (opcional), medalha, carbo gel e número do peito.",
    categorias:["3 km Masculino","3 km Feminino"],
-   pacotes:[{n:"Kit completo",p:60,d:"Camisa, medalha, carbo gel e número do peito (+ 2 kg de alimentos não perecíveis)"}]},
+   pacotes:[{n:"Com camisa",p:60,d:"Camisa, medalha, carbo gel e número do peito (+ 2 kg de alimentos não perecíveis)"},{n:"Sem camisa",p:30,d:"Medalha, carbo gel e número do peito, sem camisa (+ 2 kg de alimentos não perecíveis)",semcamisa:true}]},
   {id:"niver-rafa", nome:"Niver do Rafa", data:"2027-01-24", local:"Guarumã", cor:"#2a2410"},
   {id:"niver-thelio-tri", nome:"Niver Thelio Tri", data:"2027-04-18", hora:"06:00", concentracao:"05:30", local:"Praça Matriz, Acará", org:"Assessoria Thelio Tri", abre:"2026-12-01T08:00:00-03:00", fecha:"2027-04-16T23:59:00-03:00", flyer:"flyer-niver-thelio-tri-2.png", cor:"#2a2410",
    premiacao:"5 primeiros da classificação geral e Top 10 da categoria feminina, com dinheiro e brindes.",
@@ -159,12 +159,12 @@ function evento(id){
     <div class="row"><div><label for="cpf">${e.kids?"CPF do pai ou responsável":"CPF"}</label><input type="text" id="cpf" inputmode="numeric" required></div><div><label for="cel">${e.kids?"Celular do responsável com DDD":"Celular com DDD"}</label><input type="text" id="cel" inputmode="tel" placeholder="91999998888" required></div></div>
     <div class="row"><div><label for="gen">Gênero</label><select id="gen"><option>Masculino</option><option>Feminino</option></select></div>
     <div><label for="cat">Categoria</label><select id="cat">${e.categorias.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div></div>
-    ${e.kids?`<div class="row"><div><label for="camc">Camisa da criança</label><select id="camc">${[["2"],["4"],["6"],["8"],["10","9–10 anos"],["11","10–11 anos"],["12","11–12 anos"],["13","12–13 anos"],["14","13–14 anos"],["15","14–15 anos"],["16","15–16 anos"]].map(([v,a])=>`<option value="${v}">${v}${a?` (${a})`:""}</option>`).join("")}</select></div><div id="campw"><label for="camp">Camisa do pai</label><select id="camp">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div></div>`:`<label for="cam">Tamanho da camisa</label><select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select>`}
+    ${e.kids?`<div class="row"><div><label for="camc">Camisa da criança</label><select id="camc">${[["2"],["4"],["6"],["8"],["10","9–10 anos"],["11","10–11 anos"],["12","11–12 anos"],["13","12–13 anos"],["14","13–14 anos"],["15","14–15 anos"],["16","15–16 anos"]].map(([v,a])=>`<option value="${v}">${v}${a?` (${a})`:""}</option>`).join("")}</select></div><div id="campw"><label for="camp">Camisa do pai</label><select id="camp">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div></div>`:`<div id="camw"><label for="cam">Tamanho da camisa</label><select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div>`}
     <label>Pacote</label>${e.pacotes.map((p,i)=>`<label class="pk"><span><input type="radio" name="pk" value="${i}" ${i?"":"checked"}>${esc(p.n)}<br><small>${esc(p.d)}</small></span><b>${brl(p.p)}</b></label>`).join("")}
     <div class="total"><span>Total</span><span id="tot"></span></div>
     <p class="warn" id="err" role="alert"></p>
     <button class="btn" type="submit">Finalizar inscrição</button></form>`;
-  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=brl(e.pacotes[i].p);if(e.kids)$("#campw").style.display=e.pacotes[i].pai?"":"none"};
+  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=brl(e.pacotes[i].p);if(e.kids)$("#campw").style.display=e.pacotes[i].pai?"":"none";else $("#camw").style.display=e.pacotes[i].semcamisa?"none":""};
   app.querySelectorAll("input[name=pk]").forEach(r=>r.onchange=upd);upd();
   $("#f").onsubmit=async ev=>{ev.preventDefault();
     if(!CONFIG.modoTeste){const n=new Date();if(!e.abre||!e.fecha||n<new Date(e.abre)||n>=new Date(e.fecha)){$("#err").textContent="As inscrições não estão abertas no momento.";return}}
@@ -172,7 +172,7 @@ function evento(id){
     if(!v("nome")||!v("sob")||(e.kids&&!v("resp"))||!/.+@.+\..+/.test(v("email"))||cpf.length!==11||cel.length<10){$("#err").textContent="Preencha todos os campos. CPF com 11 dígitos e celular com DDD.";return}
     if(!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha)){$("#err").textContent="Inscrições ainda não configuradas. Avise o organizador.";return}
     const p=e.pacotes[+document.querySelector("input[name=pk]:checked").value];
-    const cam=e.kids?"Criança: "+v("camc")+(p.pai?" | Pai: "+v("camp"):""):v("cam");const r={evento:e.nome,nome:v("nome")+" "+v("sob")+(e.kids?" (Resp.: "+v("resp")+")":""),responsavel:e.kids?v("resp"):"",email:v("email"),cpf,cel,genero:v("gen"),categoria:v("cat"),camisa:cam,pacote:p.n,valor:p.p,em:new Date().toLocaleString("pt-BR")};
+    const cam=e.kids?"Criança: "+v("camc")+(p.pai?" | Pai: "+v("camp"):""):(p.semcamisa?"":v("cam"));const r={evento:e.nome,nome:v("nome")+" "+v("sob")+(e.kids?" (Resp.: "+v("resp")+")":""),responsavel:e.kids?v("resp"):"",email:v("email"),cpf,cel,genero:v("gen"),categoria:v("cat"),camisa:cam,pacote:p.n,valor:p.p,em:new Date().toLocaleString("pt-BR")};
     const btn=ev.target.querySelector("button[type=submit]"),volta=m=>{$("#err").textContent=m;btn.disabled=false;btn.textContent="Finalizar inscrição"};
     btn.disabled=true;btn.textContent="Enviando...";$("#err").textContent="";
     try{
@@ -224,12 +224,12 @@ function recibo(i,cpf){
   const ev=EVENTOS.find(x=>x.nome===i.evento)||{},pago=!!i.pago;
   const C={pixChave:ev.pixChave||CONFIG.pixChave,pixBanco:ev.pixBanco||CONFIG.pixBanco,pixNome:ev.pixNome||CONFIG.pixNome,whatsapp:ev.whatsapp||CONFIG.whatsapp};
   const valor=Number(i.valor)||0;
-  const msg=encodeURIComponent(`Olá! Segue o comprovante do PIX da inscrição de ${i.nome} na ${i.evento} (${i.categoria}, camisa ${i.camisa}, ${i.pacote} - ${brl(valor)}).`);
+  const msg=encodeURIComponent(`Olá! Segue o comprovante do PIX da inscrição de ${i.nome} na ${i.evento} (${i.categoria}, ${i.camisa?"camisa "+i.camisa:"sem camisa"}, ${i.pacote} - ${brl(valor)}).`);
   return `<div class="box comp rec ${pago?"":"pend"}"><h2>Comprovante de inscrição</h2>
   <p><b>Nº ${esc(i.numero||"—")}</b> · <span class="st ${pago?"ok":"p"}">${pago?"Pagamento confirmado":"Pagamento pendente"}</span></p>
   <dl><dt>Evento</dt><dd>${esc(i.evento)}</dd>${ev.data?`<dt>Data</dt><dd>${dt(ev.data)}</dd>${ev.hora?`<dt>Largada</dt><dd>${esc(ev.hora)}</dd>`:""}<dt>Local</dt><dd>${esc(ev.local)}</dd>`:""}
   <dt>Participante</dt><dd>${esc(i.nome)}</dd><dt>CPF</dt><dd>***.${cpf.slice(3,6)}.${cpf.slice(6,9)}-**</dd>
-  <dt>Categoria</dt><dd>${esc(i.categoria)}</dd><dt>Camisa</dt><dd>${esc(i.camisa)}</dd><dt>Pacote</dt><dd>${esc(i.pacote)}</dd>
+  <dt>Categoria</dt><dd>${esc(i.categoria)}</dd><dt>Camisa</dt><dd>${esc(i.camisa||"Sem camisa")}</dd><dt>Pacote</dt><dd>${esc(i.pacote)}</dd>
   <dt>${pago?"Valor pago":"Valor a pagar"}</dt><dd>${brl(valor)}</dd><dt>Inscrição em</dt><dd>${esc(i.em)}</dd></dl>
   ${pago
    ?`<p class="warn">${esc(CONFIG.nome)} · Guarde este comprovante.</p><button class="btn noprint" onclick="print()">Baixar / imprimir (PDF)</button>`
