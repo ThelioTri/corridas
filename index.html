@@ -88,7 +88,10 @@ const EVENTOS = [
    sobre:"Corrida solidária de 3 km. A inscrição com camisa custa R$ 60,00 e sem camisa R$ 30,00, mais 2 kg de alimentos não perecíveis. O kit inclui camisa (opcional), medalha, carbo gel e número do peito.",
    categorias:["3 km Masculino","3 km Feminino"],
    pacotes:[{n:"Com camisa",p:60,d:"Camisa, medalha, carbo gel e número do peito (+ 2 kg de alimentos não perecíveis)"},{n:"Sem camisa",p:30,d:"Medalha, carbo gel e número do peito, sem camisa (+ 2 kg de alimentos não perecíveis)",semcamisa:true}]},
-  {id:"niver-rafa", nome:"Niver do Rafa", data:"2027-01-24", local:"Guarumã", cor:"#2a2410"},
+  {id:"corrida-gigantes", nome:"1ª Corrida Kids: Corrida de Gigantes", data:"2027-01-13", hora:"18:00", concentracao:"17:30", local:"Letreiro", abre:"2026-12-29T00:00:00-03:00", fecha:"2027-01-12T23:59:00-03:00", cor:"#2a2410", kids:true,
+   sobre:"Corrida de Gigantes: todos juntos, todos correm! Corrida infantil de 2 km, com brincadeiras no final. Escolha o kit pai e filho (duas camisas) ou o kit só da criança (uma camisa). O kit inclui camisa, medalha e número de peito. Crianças PCD têm inscrição gratuita, confirmada pela coordenação pelo WhatsApp.",
+   categorias:["2 km Kids"],
+   pacotes:[{n:"Pai e filho",p:80,d:"Camisa do pai e da criança, medalha e número de peito",pai:true},{n:"Só a criança",p:50,d:"Camisa da criança, medalha e número de peito"},{n:"Criança PCD (gratuito)",p:0,d:"Inscrição gratuita: camisa da criança, medalha e número de peito. Depois de inscrever, envie mensagem para a coordenação pelo WhatsApp para confirmar a vaga",pcd:true}]},
   {id:"niver-thelio-tri", nome:"Niver Thelio Tri", data:"2027-04-18", hora:"06:00", concentracao:"05:30", local:"Praça Matriz, Acará", org:"Assessoria Thelio Tri", abre:"2026-12-01T08:00:00-03:00", fecha:"2027-04-16T23:59:00-03:00", flyer:"flyer-niver-thelio-tri-2.png", cor:"#2a2410",
    premiacao:"5 primeiros da classificação geral e Top 10 da categoria feminina, com dinheiro e brindes.",
    premios:{geral:["R$ 300","R$ 200","R$ 100","R$ 50","R$ 50"], top10:["R$ 100","R$ 100","R$ 100","R$ 100","R$ 100","Brinde","Brinde","Brinde","Brinde","Brinde"]},
@@ -160,11 +163,11 @@ function evento(id){
     <div class="row"><div><label for="gen">Gênero</label><select id="gen"><option>Masculino</option><option>Feminino</option></select></div>
     <div><label for="cat">Categoria</label><select id="cat">${e.categorias.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div></div>
     ${e.kids?`<div class="row"><div><label for="camc">Camisa da criança</label><select id="camc">${[["2"],["4"],["6"],["8"],["10","9–10 anos"],["11","10–11 anos"],["12","11–12 anos"],["13","12–13 anos"],["14","13–14 anos"],["15","14–15 anos"],["16","15–16 anos"]].map(([v,a])=>`<option value="${v}">${v}${a?` (${a})`:""}</option>`).join("")}</select></div><div id="campw"><label for="camp">Camisa do pai</label><select id="camp">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div></div>`:`<div id="camw"><label for="cam">Tamanho da camisa</label><select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div>`}
-    <label>Pacote</label>${e.pacotes.map((p,i)=>`<label class="pk"><span><input type="radio" name="pk" value="${i}" ${i?"":"checked"}>${esc(p.n)}<br><small>${esc(p.d)}</small></span><b>${brl(p.p)}</b></label>`).join("")}
+    <label>Pacote</label>${e.pacotes.map((p,i)=>`<label class="pk"><span><input type="radio" name="pk" value="${i}" ${i?"":"checked"}>${esc(p.n)}<br><small>${esc(p.d)}</small></span><b>${p.p?brl(p.p):"Grátis"}</b></label>`).join("")}
     <div class="total"><span>Total</span><span id="tot"></span></div>
     <p class="warn" id="err" role="alert"></p>
     <button class="btn" type="submit">Finalizar inscrição</button></form>`;
-  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=brl(e.pacotes[i].p);if(e.kids)$("#campw").style.display=e.pacotes[i].pai?"":"none";else $("#camw").style.display=e.pacotes[i].semcamisa?"none":""};
+  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=e.pacotes[i].p?brl(e.pacotes[i].p):"Gratuito";if(e.kids)$("#campw").style.display=e.pacotes[i].pai?"":"none";else $("#camw").style.display=e.pacotes[i].semcamisa?"none":""};
   app.querySelectorAll("input[name=pk]").forEach(r=>r.onchange=upd);upd();
   $("#f").onsubmit=async ev=>{ev.preventDefault();
     if(!CONFIG.modoTeste){const n=new Date();if(!e.abre||!e.fecha||n<new Date(e.abre)||n>=new Date(e.fecha)){$("#err").textContent="As inscrições não estão abertas no momento.";return}}
@@ -223,16 +226,19 @@ function ligaCopiar(){document.querySelectorAll(".cp").forEach(b=>b.onclick=()=>
 function recibo(i,cpf){
   const ev=EVENTOS.find(x=>x.nome===i.evento)||{},pago=!!i.pago;
   const C={pixChave:ev.pixChave||CONFIG.pixChave,pixBanco:ev.pixBanco||CONFIG.pixBanco,pixNome:ev.pixNome||CONFIG.pixNome,whatsapp:ev.whatsapp||CONFIG.whatsapp};
-  const valor=Number(i.valor)||0;
+  const valor=Number(i.valor)||0,pk=(ev.pacotes||[]).find(x=>x.n===i.pacote)||{},pcd=!!pk.pcd;
+  const msgPcd=encodeURIComponent(`Olá! Fiz a inscrição gratuita (PCD) de ${i.nome} na ${i.evento} (${i.categoria}). Gostaria de confirmar a vaga.`);
   const msg=encodeURIComponent(`Olá! Segue o comprovante do PIX da inscrição de ${i.nome} na ${i.evento} (${i.categoria}, ${i.camisa?"camisa "+i.camisa:"sem camisa"}, ${i.pacote} - ${brl(valor)}).`);
   return `<div class="box comp rec ${pago?"":"pend"}"><h2>Comprovante de inscrição</h2>
-  <p><b>Nº ${esc(i.numero||"—")}</b> · <span class="st ${pago?"ok":"p"}">${pago?"Pagamento confirmado":"Pagamento pendente"}</span></p>
+  <p><b>Nº ${esc(i.numero||"—")}</b> · <span class="st ${pago?"ok":"p"}">${pago?(pcd?"Inscrição confirmada":"Pagamento confirmado"):(pcd?"Confirmação pendente":"Pagamento pendente")}</span></p>
   <dl><dt>Evento</dt><dd>${esc(i.evento)}</dd>${ev.data?`<dt>Data</dt><dd>${dt(ev.data)}</dd>${ev.hora?`<dt>Largada</dt><dd>${esc(ev.hora)}</dd>`:""}<dt>Local</dt><dd>${esc(ev.local)}</dd>`:""}
   <dt>Participante</dt><dd>${esc(i.nome)}</dd><dt>CPF</dt><dd>***.${cpf.slice(3,6)}.${cpf.slice(6,9)}-**</dd>
   <dt>Categoria</dt><dd>${esc(i.categoria)}</dd><dt>Camisa</dt><dd>${esc(i.camisa||"Sem camisa")}</dd><dt>Pacote</dt><dd>${esc(i.pacote)}</dd>
-  <dt>${pago?"Valor pago":"Valor a pagar"}</dt><dd>${brl(valor)}</dd><dt>Inscrição em</dt><dd>${esc(i.em)}</dd></dl>
+  <dt>${pcd?"Valor":pago?"Valor pago":"Valor a pagar"}</dt><dd>${pcd?"Gratuito (PCD)":brl(valor)}</dd><dt>Inscrição em</dt><dd>${esc(i.em)}</dd></dl>
   ${pago
    ?`<p class="warn">${esc(CONFIG.nome)} · Guarde este comprovante.</p><button class="btn noprint" onclick="print()">Baixar / imprimir (PDF)</button>`
+   :pcd?`<div class="noprint"><p>Sua inscrição PCD (gratuita) está <b>registrada</b>, mas a vaga só é confirmada depois que você enviar mensagem para a coordenação. Toque no botão abaixo e envie a mensagem.</p>
+     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${msgPcd}">Falar com a coordenação no WhatsApp</a></div>`
    :`<div class="noprint"><p>Sua inscrição está <b>registrada</b>, mas a vaga só é confirmada depois do pagamento. Pague com PIX e envie o comprovante para a organização.</p>
      <div>Chave PIX</div><div class="pix">${esc(C.pixChave)}</div><div>Recebedor: <b>${esc(C.pixNome)}</b></div><div>Banco: <b>${esc(C.pixBanco)}</b></div><br>
      <button class="btn alt cp" data-k="${esc(C.pixChave)}">Copiar chave PIX</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${msg}">Enviar comprovante no WhatsApp</a></div>`}
@@ -240,7 +246,7 @@ function recibo(i,cpf){
 }
 
 function pagar(e,r){
-  app.innerHTML=`<h1>Inscrição recebida</h1><p class="lead">${esc(r.nome)}, sua inscrição em ${esc(e.nome)} foi registrada. Falta só o pagamento para confirmar a vaga.</p>
+  app.innerHTML=`<h1>Inscrição recebida</h1><p class="lead">${esc(r.nome)}, sua inscrição em ${esc(e.nome)} foi registrada. ${(e.pacotes.find(x=>x.n===r.pacote)||{}).pcd?"Falta só enviar mensagem para a coordenação para confirmar a vaga.":"Falta só o pagamento para confirmar a vaga."}</p>
   ${recibo(r,r.cpf)}
   <p class="warn">Para rever este comprovante depois, use <a href="#comprovante">Comprovante</a> com o seu CPF. Quando a organização confirmar o pagamento, ele passa a aparecer como pago.</p>
   <p><a class="back" href="#">‹ Voltar aos eventos</a></p>`;
