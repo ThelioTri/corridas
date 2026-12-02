@@ -78,20 +78,21 @@ const CONFIG = {
   pixChave: "Thtrindade12@gmail.com",
   pixBanco: "Bradesco",
   pixNome: "Thelio Trindade de Moraes",
-  urlPlanilha: "https://script.google.com/macros/s/AKfycbyKG6LWZ2d_zJkDMbXEtV3TRe6iIYV8uubtRV71HcTQKwQFrLSKAQElHxTFuDUKQwOq/exec",  // URL do app da Web do Google Apps Script (termina em /exec)
+  urlPlanilha: "https://script.google.com/macros/s/AKfycbwZigynbCauxZlzV-uRVdByaRaOmZOi-j9tmgQuF9xKyuq-oAoAkTYep9MaiP69XTbX/exec",  // URL do app da Web do Google Apps Script (termina em /exec)
   modoTeste: false                    // false = formulário só aparece dentro do prazo de inscrição (versão final). true = libera tudo, só para testar
 };
 /* Opcional em cada evento: pixChave, pixBanco, pixNome e whatsapp. Se faltar, usa os dados do CONFIG acima. */
 /* flyer: coloque a imagem na mesma pasta do index.html e informe só o nome do arquivo. Sem imagem, aparece um bloco colorido. */
+/* estoque (opcional): limite de camisas por tamanho, ex.: estoque:{"P":3,"M":10}. Tamanhos que não aparecem na lista não têm limite. Exige o trecho estoque-camisas.gs no Google Script. */
 const EVENTOS = [
-  {id:"corrida-do-bem-2026", nome:"Corrida do Bem: Alimentando Esperança", data:"2026-12-20", hora:"06:00", concentracao:"05:30", local:"Praça Matriz", org:"Assessoria Thelio Tri e diRoma Magazine", abre:"2026-11-19T00:00:00-03:00", fecha:"2026-12-15T23:59:00-03:00", flyer:"flyer-corrida-do-bem.jpg", ratio:"4/5", cor:"#5a0f10",
+  {id:"corrida-do-bem-2026", nome:"Corrida do Bem: Alimentando Esperança", data:"2026-12-20", hora:"06:00", concentracao:"05:30", local:"Praça Matriz", org:"Assessoria Thelio Tri e diRoma Magazine", abre:"2026-11-19T00:00:00-03:00", fecha:"2026-12-15T23:59:00-03:00", flyer:"flyer-corrida-do-bem.jpg", ratio:"4/5", cor:"#5a0f10", estoque:{"PP":5,"P":13,"M":11,"G":4,"GG":2},
    sobre:"Corrida solidária de 3 km. A inscrição com camisa custa R$ 60,00 e sem camisa R$ 30,00, mais 2 kg de alimentos não perecíveis. O kit inclui camisa (opcional), medalha, carbo gel e número do peito.",
    categorias:["3 km Masculino","3 km Feminino"],
    pacotes:[{n:"Com camisa",p:60,d:"Camisa, medalha, carbo gel e número do peito (+ 2 kg de alimentos não perecíveis)"},{n:"Sem camisa",p:30,d:"Medalha, carbo gel e número do peito, sem camisa (+ 2 kg de alimentos não perecíveis)",semcamisa:true}]},
-  {id:"corrida-gigantes", nome:"1ª Corrida Kids: Corrida de Gigantes", data:"2027-01-13", hora:"18:00", concentracao:"17:30", local:"Letreiro", abre:"2026-12-29T00:00:00-03:00", fecha:"2027-01-12T23:59:00-03:00", cor:"#2a2410", kids:true,
-   sobre:"Corrida de Gigantes: todos juntos, todos correm! Corrida infantil de 2 km, com brincadeiras no final. Escolha o kit pai e filho (duas camisas) ou o kit só da criança (uma camisa). O kit inclui camisa, medalha e número de peito. Crianças PCD têm inscrição gratuita, confirmada pela coordenação pelo WhatsApp.",
+  {id:"corrida-gigantes", nome:"1ª Corrida Kids: Corrida de Gigantes", data:"2027-01-13", hora:"18:00", concentracao:"17:30", local:"Letreiro", abre:"2026-12-10T00:00:00-03:00", fecha:"2027-01-10T23:59:00-03:00", flyer:"flyer-corrida-gigantes.jpg", cor:"#2a2410", kids:true,
+   sobre:"Corrida de Gigantes: todos juntos, todos correm! Corrida infantil de 2 km, com brincadeiras no final. Escolha o kit pai e filho (duas camisas), o kit com uma camisa (para o pai ou para a criança) ou o kit sem camisa. O kit inclui camisa, medalha e número de peito. Inscrições com camisa até 30/12; inscrições sem camisa (medalha e número de peito) até 10/01. Crianças PCD têm inscrição gratuita, confirmada pela coordenação pelo WhatsApp.",
    categorias:["2 km Kids"],
-   pacotes:[{n:"Pai e filho",p:80,d:"Camisa do pai e da criança, medalha e número de peito",pai:true},{n:"Só a criança",p:50,d:"Camisa da criança, medalha e número de peito"},{n:"Criança PCD (gratuito)",p:0,d:"Inscrição gratuita: camisa da criança, medalha e número de peito. Depois de inscrever, envie mensagem para a coordenação pelo WhatsApp para confirmar a vaga",pcd:true}]},
+   pacotes:[{n:"Pai e filho",p:80,d:"Camisa do pai e da criança, medalha e número de peito",pai:true,fecha:"2026-12-30T23:59:00-03:00"},{n:"Uma camisa",p:50,d:"Uma camisa, para o pai ou para a criança (você escolhe), medalha e número de peito da criança",uma:true,fecha:"2026-12-30T23:59:00-03:00"},{n:"Criança PCD (gratuito)",p:0,d:"Inscrição gratuita: camisa da criança, medalha e número de peito. Depois de inscrever, envie mensagem para a coordenação pelo WhatsApp para confirmar a vaga",pcd:true,fecha:"2026-12-30T23:59:00-03:00"},{n:"Sem camisa",p:30,d:"Só a criança: medalha e número de peito, sem camisa",semcamisa:true}]},
   {id:"niver-thelio-tri", nome:"Niver Thelio Tri", data:"2027-04-18", hora:"06:00", concentracao:"05:30", local:"Praça Matriz, Acará", org:"Assessoria Thelio Tri", abre:"2026-12-01T08:00:00-03:00", fecha:"2027-04-16T23:59:00-03:00", flyer:"flyer-niver-thelio-tri-2.png", cor:"#2a2410",
    premiacao:"5 primeiros da classificação geral e Top 10 da categoria feminina, com dinheiro e brindes.",
    premios:{geral:["R$ 300","R$ 200","R$ 100","R$ 50","R$ 50"], top10:["R$ 100","R$ 100","R$ 100","R$ 100","R$ 100","Brinde","Brinde","Brinde","Brinde","Brinde"]},
@@ -147,6 +148,8 @@ function premios(p){const t=(tit,l)=>`<div><h3>${tit}</h3><table>${l.map((v,i)=>
   const bl=p.blocos||[{t:"5 primeiros (geral)",l:p.geral},{t:"Top 10 feminino",l:p.top10}];
   return `<div class="box"><h2>Premiação</h2><div class="row">${bl.map(b=>t(b.t,b.l)).join("")}</div></div>`}
 
+const pkFechado=p=>!!p.fecha&&!CONFIG.modoTeste&&new Date()>=new Date(p.fecha);
+const dm=d=>new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"});
 function evento(id){
   const e=EVENTOS.find(x=>x.id===id); if(!e) return home();
   if(!e.pacotes){app.innerHTML=`<a class="back" href="#">‹ Todos os eventos</a><div class="two"><div>${flyer(e)}</div><div><h1>${esc(e.nome)}</h1><dl><dt>Data</dt><dd>${dt(e.data)}</dd><dt>Local</dt><dd>${esc(e.local)}</dd></dl><p>Flyer, valores e inscrições serão divulgados em breve.</p></div></div>`;return}
@@ -162,29 +165,47 @@ function evento(id){
     <div class="row"><div><label for="cpf">${e.kids?"CPF do pai ou responsável":"CPF"}</label><input type="text" id="cpf" inputmode="numeric" required></div><div><label for="cel">${e.kids?"Celular do responsável com DDD":"Celular com DDD"}</label><input type="text" id="cel" inputmode="tel" placeholder="91999998888" required></div></div>
     <div class="row"><div><label for="gen">Gênero</label><select id="gen"><option>Masculino</option><option>Feminino</option></select></div>
     <div><label for="cat">Categoria</label><select id="cat">${e.categorias.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div></div>
-    ${e.kids?`<div class="row"><div><label for="camc">Camisa da criança</label><select id="camc">${[["2"],["4"],["6"],["8"],["10","9–10 anos"],["11","10–11 anos"],["12","11–12 anos"],["13","12–13 anos"],["14","13–14 anos"],["15","14–15 anos"],["16","15–16 anos"]].map(([v,a])=>`<option value="${v}">${v}${a?` (${a})`:""}</option>`).join("")}</select></div><div id="campw"><label for="camp">Camisa do pai</label><select id="camp">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div></div>`:`<div id="camw"><label for="cam">Tamanho da camisa</label><select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div>`}
-    <label>Pacote</label>${e.pacotes.map((p,i)=>`<label class="pk"><span><input type="radio" name="pk" value="${i}" ${i?"":"checked"}>${esc(p.n)}<br><small>${esc(p.d)}</small></span><b>${p.p?brl(p.p):"Grátis"}</b></label>`).join("")}
+    ${e.kids?`<div class="row"><div id="qualw" style="display:none"><label for="qual">Camisa para</label><select id="qual"><option value="c">Criança</option><option value="p">Pai</option></select></div><div id="camcw"><label for="camc">Camisa da criança</label><select id="camc">${[["2"],["4"],["6"],["8"],["10","9–10 anos"],["11","10–11 anos"],["12","11–12 anos"],["13","12–13 anos"],["14","13–14 anos"],["15","14–15 anos"],["16","15–16 anos"]].map(([v,a])=>`<option value="${v}">${v}${a?` (${a})`:""}</option>`).join("")}</select></div><div id="campw"><label for="camp">Camisa do pai</label><select id="camp">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div></div>`:`<div id="camw"><label for="cam">Tamanho da camisa</label><select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></div>`}
+    <label>Pacote</label>${e.pacotes.map((p,i)=>{const fc=pkFechado(p),pri=e.pacotes.findIndex(x=>!pkFechado(x));return `<label class="pk" ${fc?'style="opacity:.5"':""}><span><input type="radio" name="pk" value="${i}" ${i===pri?"checked":""} ${fc?"disabled":""}>${esc(p.n)}<br><small>${esc(p.d)}${p.fecha?(fc?" · Encerrado":" · Inscrição até "+dm(p.fecha)):""}</small></span><b>${p.p?brl(p.p):"Grátis"}</b></label>`}).join("")}
     <div class="total"><span>Total</span><span id="tot"></span></div>
     <p class="warn" id="err" role="alert"></p>
     <button class="btn" type="submit">Finalizar inscrição</button></form>`;
-  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=e.pacotes[i].p?brl(e.pacotes[i].p):"Gratuito";if(e.kids)$("#campw").style.display=e.pacotes[i].pai?"":"none";else $("#camw").style.display=e.pacotes[i].semcamisa?"none":""};
-  app.querySelectorAll("input[name=pk]").forEach(r=>r.onchange=upd);upd();
+  const upd=()=>{const i=+document.querySelector("input[name=pk]:checked").value;$("#tot").textContent=e.pacotes[i].p?brl(e.pacotes[i].p):"Gratuito";if(e.kids){const pk=e.pacotes[i],qp=pk.uma&&$("#qual").value==="p";$("#qualw").style.display=pk.uma?"":"none";$("#camcw").style.display=pk.semcamisa||qp?"none":"";$("#campw").style.display=pk.pai||qp?"":"none"}else $("#camw").style.display=e.pacotes[i].semcamisa?"none":""};
+  app.querySelectorAll("input[name=pk]").forEach(r=>r.onchange=upd);if(e.kids)$("#qual").onchange=upd;upd();
   $("#f").onsubmit=async ev=>{ev.preventDefault();
     if(!CONFIG.modoTeste){const n=new Date();if(!e.abre||!e.fecha||n<new Date(e.abre)||n>=new Date(e.fecha)){$("#err").textContent="As inscrições não estão abertas no momento.";return}}
     const v=id=>$("#"+id).value.trim(), cpf=v("cpf").replace(/\D/g,""), cel=v("cel").replace(/\D/g,"");
     if(!v("nome")||!v("sob")||(e.kids&&!v("resp"))||!/.+@.+\..+/.test(v("email"))||cpf.length!==11||cel.length<10){$("#err").textContent="Preencha todos os campos. CPF com 11 dígitos e celular com DDD.";return}
     if(!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha)){$("#err").textContent="Inscrições ainda não configuradas. Avise o organizador.";return}
-    const p=e.pacotes[+document.querySelector("input[name=pk]:checked").value];
-    const cam=e.kids?"Criança: "+v("camc")+(p.pai?" | Pai: "+v("camp"):""):(p.semcamisa?"":v("cam"));const r={evento:e.nome,nome:v("nome")+" "+v("sob")+(e.kids?" (Resp.: "+v("resp")+")":""),responsavel:e.kids?v("resp"):"",email:v("email"),cpf,cel,genero:v("gen"),categoria:v("cat"),camisa:cam,pacote:p.n,valor:p.p,em:new Date().toLocaleString("pt-BR")};
+    const p=e.pacotes[+document.querySelector("input[name=pk]:checked").value];if(pkFechado(p)){$("#err").textContent="As inscrições deste pacote já foram encerradas. Atualize a página e escolha outro pacote.";return}
+    const cam=e.kids?(p.semcamisa?"Sem camisa":p.uma?(v("qual")==="p"?"Pai: "+v("camp"):"Criança: "+v("camc")):"Criança: "+v("camc")+(p.pai?" | Pai: "+v("camp"):"")):(p.semcamisa?"":v("cam"));const r={evento:e.nome,nome:v("nome")+" "+v("sob")+(e.kids?" (Resp.: "+v("resp")+")":""),responsavel:e.kids?v("resp"):"",email:v("email"),cpf,cel,genero:v("gen"),categoria:v("cat"),camisa:cam,pacote:p.n,valor:p.p,limites:e.estoque||null,em:new Date().toLocaleString("pt-BR")};
     const btn=ev.target.querySelector("button[type=submit]"),volta=m=>{$("#err").textContent=m;btn.disabled=false;btn.textContent="Finalizar inscrição"};
     btn.disabled=true;btn.textContent="Enviando...";$("#err").textContent="";
     try{
       const res=await fetch(CONFIG.urlPlanilha,{method:"POST",body:JSON.stringify(r)});
       const j=await res.json();
-      if(!j.ok){volta(j.erro||"Não foi possível registrar a inscrição.");return}r.numero=j.numero||"";
+      if(!j.ok){volta(j.erro||"Não foi possível registrar a inscrição.");estoque(e);return}r.numero=j.numero||"";
     }catch(x){volta("Não foi possível enviar a inscrição. Verifique a internet e tente novamente.");return}
     pagar(e,r);scrollTo(0,0)};
-  janela(e);
+  janela(e);estoque(e);
+}
+
+// Estoque de camisas: limita quantas camisas de cada tamanho podem ser pedidas (ver "estoque" em EVENTOS)
+async function estoque(e){
+  if(!e.estoque||!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha))return;
+  let j;try{j=await (await fetch(CONFIG.urlPlanilha+"?acao=estoque&evento="+encodeURIComponent(e.nome)+"&t="+Date.now())).json()}catch(x){return}
+  if(!j||!j.ok||!j.usados)return;
+  ["cam","camc","camp"].forEach(id=>{
+    const s=document.getElementById(id);if(!s)return;
+    [...s.options].forEach(o=>{
+      if(o.dataset.txt===undefined)o.dataset.txt=o.textContent;
+      const lim=e.estoque[o.value];if(lim===undefined)return;
+      const rest=lim-(Number(j.usados[o.value])||0);
+      o.disabled=rest<=0;
+      o.textContent=o.dataset.txt+(rest<=0?" – esgotado":rest<=5?" – restam "+rest:"");
+    });
+    if(s.selectedOptions[0]&&s.selectedOptions[0].disabled){const ok=[...s.options].find(o=>!o.disabled);if(ok)s.value=ok.value}
+  });
 }
 
 function falta(n,t){
@@ -205,10 +226,10 @@ function janela(e){
   const ab=new Date(e.abre),fe=new Date(e.fecha),f=$("#f"),box=document.createElement("div");
   box.className="box";f.before(box);
   const fmt=d=>d.toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"});
-  let est=null;
+  let est=null;const pk0=e.pacotes.map(pkFechado).join();
   const tick=()=>{
     const n=new Date(),st=n<ab?"antes":n<fe?"aberta":"fim";
-    if(est&&st!==est){evento(e.id);return}
+    if(est&&(st!==est||e.pacotes.map(pkFechado).join()!==pk0)){evento(e.id);return}
     if(!est&&st!=="aberta"&&!CONFIG.modoTeste)f.remove();
     est=st;
     if(st==="fim"){box.innerHTML="<h2>Inscrições encerradas</h2><p>O prazo de inscrição desta corrida terminou.</p>";clearInterval(window._t);return}
@@ -275,63 +296,8 @@ function comprovante(){
   };
 }
 
-/* ============ ÁREA DO ORGANIZADOR (link próprio por evento) ============ */
-async function organizador(id,senha){
-  clearInterval(window._t);
-  const e=EVENTOS.find(x=>x.id===id);
-  if(!e){app.innerHTML='<h1>Evento não encontrado</h1>';return}
-  const pedeSenha=m=>{
-    app.innerHTML=`<h1>Área do organizador</h1><p class="lead">${esc(e.nome)}</p><form class="box" id="of"><label for="osenha">Senha do evento</label><input type="password" id="osenha" autocomplete="current-password" required><p class="warn" id="oerr" role="alert">${esc(m||"")}</p><button class="btn" type="submit">Entrar</button></form>`;
-    $("#of").onsubmit=ev=>{ev.preventDefault();organizador(id,$("#osenha").value.trim())};
-  };
-  if(!senha){pedeSenha();return}
-  if(!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha)){app.innerHTML='<h1>Não configurado</h1>';return}
-  app.innerHTML=`<h1>${esc(e.nome)}</h1><p class="lead">Carregando inscritos...</p>`;
-  const q="id="+encodeURIComponent(id)+"&evento="+encodeURIComponent(e.nome)+"&senha="+encodeURIComponent(senha);
-  let itens=[],filtro="todos",busca="";
-  const carregar=async()=>{
-    let j;try{j=await (await fetch(CONFIG.urlPlanilha+"?acao=lista&"+q+"&t="+Date.now())).json()}
-    catch(x){app.innerHTML='<h1>'+esc(e.nome)+'</h1><p class="warn">Não foi possível carregar. Verifique a internet.</p><button class="btn" id="rec">Tentar de novo</button>';$("#rec").onclick=()=>organizador(id,senha);return false}
-    if(!j.ok){pedeSenha(j.erro||"Senha incorreta.");return false}
-    itens=j.itens||[];return true;
-  };
-  if(!(await carregar()))return;
-  app.innerHTML=`<a class="back" href="#">‹ Eventos</a><h1>${esc(e.nome)}</h1><p class="lead">Área do organizador. Marque o pagamento de cada inscrito.</p>
-  <div class="count" id="ores" style="grid-template-columns:repeat(4,1fr)"></div>
-  <div class="box"><div class="row"><div><label for="obusca">Buscar (nome, CPF, número)</label><input type="text" id="obusca"></div>
-  <div><label for="ofil">Mostrar</label><select id="ofil"><option value="todos">Todos</option><option value="pend">Pendentes</option><option value="pago">Pagos</option></select></div></div>
-  <p style="margin:12px 0 0"><button class="btn sm" id="oatu" type="button">Atualizar</button> <button class="btn sm alt" id="ocsv" type="button">Baixar CSV</button></p>
-  <p class="warn" id="omsg" role="status"></p><div class="wrap" id="olista"></div></div>`;
-  const dig=v=>String(v||"").replace(/\D/g,"");
-  const lista=()=>{
-    const pg=itens.filter(i=>i.pago),tot=pg.reduce((a,i)=>a+(Number(i.valor)||0),0);
-    $("#ores").innerHTML=[[itens.length,"inscritos"],[pg.length,"pagos"],[itens.length-pg.length,"pendentes"],[brl(tot),"recebido"]].map(([n,l])=>`<div><b style="font-size:${String(n).length>6?18:30}px">${n}</b><small>${l}</small></div>`).join("");
-    const b=busca.toLowerCase(),bd=dig(busca);
-    const v=itens.filter(i=>(filtro==="todos"||(filtro==="pago")===!!i.pago)&&(!b||String(i.nome).toLowerCase().includes(b)||String(i.numero).toLowerCase().includes(b)||(bd&&dig(i.cpf).includes(bd))));
-    $("#olista").innerHTML=v.length?`<table><thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Celular</th><th>Categoria</th><th>Camisa</th><th>Pacote</th><th>Valor</th><th>Pagamento</th></tr></thead><tbody>${v.map(i=>{const c=dig(i.cel);return `<tr><td>${esc(i.numero)}</td><td>${esc(i.nome)}<br><small>${esc(i.email)}</small></td><td>${esc(i.cpf)}</td><td>${c?`<a href="https://wa.me/${c.startsWith("55")?c:"55"+c}" target="_blank" rel="noopener">${esc(i.cel)}</a>`:""}</td><td>${esc(i.categoria)}</td><td>${esc(i.camisa)}</td><td>${esc(i.pacote)}</td><td>${brl(Number(i.valor)||0)}</td><td><span class="st ${i.pago?"ok":"p"}">${i.pago?"Pago":"Pendente"}</span><br><button class="btn sm ${i.pago?"alt":""}" data-n="${esc(i.numero)}" type="button" style="margin-top:6px">${i.pago?"Desmarcar":"Marcar pago"}</button></td></tr>`}).join("")}</tbody></table>`:"<p class=\"warn\">Nenhuma inscrição encontrada.</p>";
-    $("#olista").querySelectorAll("button[data-n]").forEach(bt=>bt.onclick=async()=>{
-      const it=itens.find(x=>x.numero===bt.dataset.n),novo=!it.pago;bt.disabled=true;$("#omsg").textContent="Salvando...";
-      try{const j=await (await fetch(CONFIG.urlPlanilha,{method:"POST",body:JSON.stringify({acao:"pago",id,evento:e.nome,senha,numero:it.numero,pago:novo})})).json();
-        if(!j.ok){$("#omsg").textContent=j.erro||"Não foi possível salvar.";bt.disabled=false;return}
-        it.pago=novo;$("#omsg").textContent="Salvo: "+it.nome+" — "+(novo?"pago":"pendente")+".";lista();
-      }catch(x){$("#omsg").textContent="Erro de conexão. Tente de novo.";bt.disabled=false}
-    });
-  };
-  $("#obusca").oninput=ev=>{busca=ev.target.value.trim();lista()};
-  $("#ofil").onchange=ev=>{filtro=ev.target.value;lista()};
-  $("#oatu").onclick=async()=>{$("#omsg").textContent="Atualizando...";if(await carregar()){$("#omsg").textContent="Atualizado.";lista()}};
-  $("#ocsv").onclick=()=>{
-    const cab=["Número","Inscrição em","Nome","Responsável","E-mail","CPF","Celular","Gênero","Categoria","Camisa","Pacote","Valor","Pago"];
-    const c=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
-    const rows=itens.map(i=>[i.numero,i.em,i.nome,i.responsavel,i.email,i.cpf,i.cel,i.genero,i.categoria,i.camisa,i.pacote,i.valor,i.pago?"Sim":"Não"].map(c).join(";"));
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[cab.map(c).join(";")].concat(rows).join("\r\n")],{type:"text/csv;charset=utf-8"}));
-    a.download=id+"-inscritos.csv";a.click();URL.revokeObjectURL(a.href);
-  };
-  lista();
-}
-
 function route(){clearInterval(window._t);const h=location.hash.slice(1);
-  if(h.startsWith("organizador/")){const [,oid,...rs]=h.split("/");organizador(oid,decodeURIComponent(rs.join("/")))}else if(h.startsWith("evento/"))evento(h.slice(7));else if(h==="comprovante")comprovante();else home();}
+  if(h.startsWith("evento/"))evento(h.slice(7));else if(h==="comprovante")comprovante();else home();}
 addEventListener("hashchange",route);route();
 </script>
 </body>
