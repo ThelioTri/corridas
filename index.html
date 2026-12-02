@@ -78,7 +78,7 @@ const CONFIG = {
   pixChave: "Thtrindade12@gmail.com",
   pixBanco: "Bradesco",
   pixNome: "Thelio Trindade de Moraes",
-  urlPlanilha: "https://script.google.com/macros/s/AKfycbwZigynbCauxZlzV-uRVdByaRaOmZOi-j9tmgQuF9xKyuq-oAoAkTYep9MaiP69XTbX/exec",  // URL do app da Web do Google Apps Script (termina em /exec)
+  urlPlanilha: "https://script.google.com/macros/s/AKfycbzHFleXHD1yUxysJkLuFBQJH-NsstzDzjUnsV4I-FNu8v1xYr9oIGeJyUsx0lkc1-hJ/exec",  // URL do app da Web do Google Apps Script (termina em /exec)
   modoTeste: false                    // false = formulário só aparece dentro do prazo de inscrição (versão final). true = libera tudo, só para testar
 };
 /* Opcional em cada evento: pixChave, pixBanco, pixNome e whatsapp. Se faltar, usa os dados do CONFIG acima. */
@@ -195,12 +195,14 @@ async function estoque(e){
   if(!e.estoque||!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha))return;
   let j;try{j=await (await fetch(CONFIG.urlPlanilha+"?acao=estoque&evento="+encodeURIComponent(e.nome)+"&t="+Date.now())).json()}catch(x){return}
   if(!j||!j.ok||!j.usados)return;
+  const lims=(j.limites&&Object.keys(j.limites).length)?j.limites:e.estoque;
   ["cam","camc","camp"].forEach(id=>{
     const s=document.getElementById(id);if(!s)return;
     [...s.options].forEach(o=>{
-      if(o.dataset.txt===undefined)o.dataset.txt=o.textContent;
-      const lim=e.estoque[o.value];if(lim===undefined)return;
-      const rest=lim-(Number(j.usados[o.value])||0);
+      if(o.dataset.txt===undefined){o.dataset.txt=o.textContent;o.dataset.v=o.value}
+      o.value=o.dataset.v;  // fixa o valor: o texto muda ("PP – restam 2"), o valor enviado continua "PP"
+      const lim=lims[o.dataset.v];if(lim===undefined)return;
+      const rest=lim-(Number(j.usados[o.dataset.v])||0);
       o.disabled=rest<=0;
       o.textContent=o.dataset.txt+(rest<=0?" – esgotado":rest<=5?" – restam "+rest:"");
     });
